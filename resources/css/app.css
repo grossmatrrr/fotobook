@@ -30,6 +30,70 @@ body.site-layout {
     flex: 1 0 auto;
 }
 
+.page-transition[hidden] {
+    display: none;
+}
+
+.page-transition {
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: rgb(8 13 29 / 58%);
+    backdrop-filter: blur(9px);
+}
+
+.page-transition-card {
+    display: grid;
+    justify-items: center;
+    gap: .85rem;
+    width: min(100%, 22rem);
+    padding: 2rem 1.75rem;
+    color: var(--bs-body-color, #f8f9fa);
+    text-align: center;
+    background: var(--bs-body-bg, #171923);
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 1.25rem;
+    box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 35%);
+}
+
+.page-transition-spinner {
+    width: 3rem;
+    height: 3rem;
+    border: 4px solid rgb(128 153 255 / 22%);
+    border-top-color: #668cff;
+    border-right-color: #bd72f3;
+    border-radius: 50%;
+    animation: page-transition-spin .8s linear infinite;
+}
+
+.page-transition-title,
+.page-transition-caption {
+    margin: 0;
+}
+
+.page-transition-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.page-transition-caption {
+    color: var(--bs-secondary-color, #aeb5c2);
+    font-size: .9rem;
+}
+
+@keyframes page-transition-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-transition-spinner {
+        animation-duration: 1.8s;
+    }
+}
+
 .site-footer-container {
     width: 100%;
     margin-top: auto;
@@ -152,203 +216,6 @@ body.site-layout {
 .auth-card .click:hover {
     color: var(--bs-primary);
 }
-
-.signup-celebration {
-    position: fixed;
-    z-index: 1100;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.signup-celebration::before,
-.signup-celebration::after {
-    position: absolute;
-    inset: -12%;
-    pointer-events: none;
-    content: "";
-}
-
-.signup-celebration::before {
-    background:
-        radial-gradient(ellipse at 17% 75%, rgb(255 55 132 / 25%), transparent 38%),
-        radial-gradient(ellipse at 74% 18%, rgb(79 125 255 / 31%), transparent 42%),
-        radial-gradient(ellipse at 55% 88%, rgb(255 190 57 / 20%), transparent 36%),
-        rgb(7 10 28 / 42%);
-    backdrop-filter: brightness(.72) saturate(1.35);
-    animation: celebration-ambience 4s ease-in-out infinite alternate;
-}
-
-.signup-celebration::after {
-    inset: 0;
-    background-image:
-        radial-gradient(circle, rgb(255 255 255 / 85%) 0 1px, transparent 1.8px),
-        radial-gradient(circle, rgb(255 215 115 / 75%) 0 1px, transparent 2px);
-    background-position: 0 0, 23px 31px;
-    background-size: 53px 59px, 71px 67px;
-    opacity: .32;
-    animation: celebration-sparkle 2.4s steps(2, end) infinite;
-}
-
-.celebration-decorations {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-}
-
-.celebration-message {
-    position: absolute;
-    z-index: 2;
-    isolation: isolate;
-    left: clamp(1rem, 4vw, 4rem);
-    bottom: clamp(6rem, 14vh, 9rem);
-    width: min(44rem, calc(100vw - 2rem));
-    padding: clamp(1.25rem, 3vw, 2.25rem) 0;
-    color: #fff;
-    opacity: 0;
-    transform: translateY(3rem) scale(.82) rotate(-2deg);
-    pointer-events: auto;
-}
-
-.celebration-message::before {
-    position: absolute;
-    z-index: -1;
-    inset: -40% -25%;
-    background: radial-gradient(ellipse, rgb(48 103 255 / 36%), rgb(168 48 174 / 16%) 42%, transparent 72%);
-    filter: blur(24px);
-    animation: celebration-glow 2.8s ease-in-out infinite alternate;
-    content: "";
-}
-
-.celebration-kicker {
-    margin: 0 0 .65rem;
-    color: #ffe58d;
-    font-size: clamp(.75rem, 1.8vw, 1rem);
-    font-weight: 800;
-    letter-spacing: .2em;
-    text-shadow: 0 0 18px rgb(255 215 91 / 75%);
-}
-
-.celebration-message h2 {
-    margin: 0;
-    max-width: 11ch;
-    background: linear-gradient(100deg, #fff 5%, #ffe27a 35%, #fff 53%, #9deaff 78%, #fff 96%);
-    background-size: 220% auto;
-    background-clip: text;
-    color: transparent;
-    font-size: clamp(2.7rem, 7vw, 5.5rem);
-    font-weight: 800;
-    letter-spacing: -.045em;
-    line-height: .98;
-    filter: drop-shadow(0 8px 26px rgb(92 130 255 / 55%));
-    text-wrap: balance;
-    animation: celebration-title-shine 2.2s linear infinite;
-}
-
-.celebration-copy {
-    margin: 1rem 0 1.25rem;
-    color: rgb(255 255 255 / 94%);
-    font-size: clamp(1.05rem, 2.2vw, 1.4rem);
-    font-weight: 550;
-    text-shadow: 0 2px 16px rgb(8 12 37 / 80%);
-}
-
-.celebration-sound {
-    padding: .7rem 1.15rem;
-    color: #18214a;
-    background: linear-gradient(110deg, #ffe27a, #ff9f6e 55%, #ffda78);
-    background-size: 180% auto;
-    border: 0;
-    border-radius: 999px;
-    font: inherit;
-    font-size: .95rem;
-    font-weight: 750;
-    cursor: pointer;
-    box-shadow: 0 0 25px rgb(255 190 75 / 45%), 0 8px 28px rgb(0 0 0 / 25%);
-    transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.celebration-sound:hover,
-.celebration-sound:focus-visible {
-    transform: translateY(-2px) scale(1.04);
-    box-shadow: 0 0 38px rgb(255 210 93 / 72%), 0 12px 30px rgb(0 0 0 / 28%);
-}
-
-.celebration-balloon {
-    position: absolute;
-    bottom: -8rem;
-    width: var(--balloon-width, 3.5rem);
-    height: calc(var(--balloon-width, 3.5rem) * 1.25);
-    background: var(--balloon-color);
-    border-radius: 50% 50% 46% 46%;
-    box-shadow: inset -.45rem -.55rem 0 rgb(0 0 0 / 9%), inset .45rem .4rem 0 rgb(255 255 255 / 24%);
-}
-
-.celebration-balloon::before {
-    position: absolute;
-    bottom: -.32rem;
-    left: calc(50% - .32rem);
-    width: .64rem;
-    height: .45rem;
-    background: var(--balloon-color);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    content: "";
-}
-
-.celebration-balloon::after {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    width: 1px;
-    height: 5rem;
-    background: rgb(255 255 255 / 65%);
-    content: "";
-}
-
-.celebration-confetti {
-    position: absolute;
-    top: -1.5rem;
-    width: .42rem;
-    height: 1.65rem;
-    background: var(--confetti-color);
-    border-radius: 999px;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--confetti-color), transparent 35%);
-}
-
-@keyframes celebration-ambience {
-    from { transform: scale(1); opacity: .85; }
-    to { transform: scale(1.08); opacity: 1; }
-}
-
-@keyframes celebration-glow {
-    from { opacity: .65; transform: scale(.92); }
-    to { opacity: 1; transform: scale(1.08); }
-}
-
-@keyframes celebration-sparkle {
-    0%, 100% { opacity: .2; transform: translate3d(0, 0, 0); }
-    50% { opacity: .5; transform: translate3d(0, -8px, 0); }
-}
-
-@keyframes celebration-title-shine {
-    to { background-position: 220% center; }
-}
-
-@media (max-width: 575.98px) {
-    .celebration-message {
-        bottom: 5.5rem;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .signup-celebration::before,
-    .signup-celebration::after,
-    .celebration-message::before,
-    .celebration-message h2 {
-        animation: none;
-    }
-}
-
 
 /* navigation bar
  *

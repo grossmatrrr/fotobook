@@ -7,15 +7,6 @@
 
 
 @section('content')
-    @if (session('signup_success'))
-        <div class="signup-celebration" data-signup-celebration>
-            <div class="celebration-decorations" data-celebration-decorations aria-hidden="true"></div>
-            <section class="celebration-message" data-celebration-message role="status" aria-live="polite">
-                <button class="celebration-sound" type="button" data-celebration-sound>♫ Play celebration sound</button>
-            </section>
-        </div>
-    @endif
-
     <div class="container xl:col-10 2xl:col-8 px-4 py-2" style="margin-top:2rem;">
         <div class="row align-items-center lg:g-5 py-5">
 
@@ -30,7 +21,7 @@
                 <section class="auth-card" aria-label="Log in to your account">
                     <div class="auth-panel p-4 md:p-5">
 
-                        <form method="post" action="{{ route('login') }}">
+                        <form method="post" action="{{ route('login') }}" data-page-transition="Logging you in…" data-page-transition-caption="Opening your gallery">
                             @csrf
 
                             @error('email')

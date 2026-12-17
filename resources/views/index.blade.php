@@ -29,7 +29,7 @@
                 <section class="auth-card" aria-label="Create an account">
                     <div class="auth-panel p-4 md:p-5">
 
-                        <form method="post" action="{{ route('signup') }}">
+                        <form method="post" action="{{ route('signup') }}" data-page-transition="Creating your Fotobook account…" data-page-transition-caption="Preparing your profile">
                             @csrf
 
 

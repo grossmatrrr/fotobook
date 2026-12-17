@@ -82,8 +82,7 @@ class AuthController extends Controller {
         unset($validated['password_confirmation']);
 
 
-        // Return to the index so the signup celebration can be shown.
-        return redirect()->route('login')->with('signup_success', true);
+        return redirect()->route('login');
     }
 
     public function login(Request $request) {

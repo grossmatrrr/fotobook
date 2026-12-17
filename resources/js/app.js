@@ -1,136 +1,28 @@
 
-import { gsap } from 'gsap';
-
 document.addEventListener('DOMContentLoaded', () => {
-    const celebration = document.querySelector('[data-signup-celebration]');
+    const transitionOverlay = document.querySelector('[data-page-transition-overlay]');
+    const transitionMessage = transitionOverlay?.querySelector('[data-page-transition-message]');
+    const transitionCaption = transitionOverlay?.querySelector('[data-page-transition-caption]');
 
-    if (celebration) {
-        const decorations = celebration.querySelector('[data-celebration-decorations]');
-        const message = celebration.querySelector('[data-celebration-message]');
-        const soundButton = celebration.querySelector('[data-celebration-sound]');
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('form[data-page-transition]').forEach((form) => {
+        form.addEventListener('submit', (event) => {
+            if (event.defaultPrevented || !transitionOverlay || !transitionMessage) return;
 
-        if (!reducedMotion) {
-            const balloonColors = ['#ff5f7e', '#ffc857', '#4dd4ac', '#7b8cff', '#ff8f5b', '#dc73d1'];
-
-            for (let index = 0; index < 12; index += 1) {
-                const balloon = document.createElement('span');
-                balloon.className = 'celebration-balloon';
-                balloon.style.setProperty('--balloon-color', balloonColors[index % balloonColors.length]);
-                balloon.style.setProperty('--balloon-width', `${42 + Math.random() * 34}px`);
-                balloon.style.left = `${5 + Math.random() * 90}%`;
-                decorations.appendChild(balloon);
-
-                gsap.to(balloon, {
-                    y: -(window.innerHeight + 260),
-                    duration: 7 + Math.random() * 3,
-                    delay: Math.random() * 1.8,
-                    ease: 'none',
-                    onComplete: () => {
-                        gsap.killTweensOf(balloon);
-                        balloon.remove();
-                    },
-                });
-
-                gsap.to(balloon, {
-                    x: `${Math.random() * 90 - 45}px`,
-                    rotation: Math.random() * 18 - 9,
-                    duration: 1.5 + Math.random() * 1.5,
-                    repeat: -1,
-                    yoyo: true,
-                    ease: 'sine.inOut',
-                });
+            transitionMessage.textContent = form.dataset.pageTransition || 'Just a moment…';
+            if (transitionCaption) {
+                transitionCaption.textContent = form.dataset.pageTransitionCaption || 'Getting your gallery ready';
             }
+            transitionOverlay.hidden = false;
+            transitionOverlay.setAttribute('aria-hidden', 'false');
+            document.documentElement.setAttribute('aria-busy', 'true');
 
-            for (let index = 0; index < 95; index += 1) {
-                const strip = document.createElement('span');
-                strip.className = 'celebration-confetti';
-                strip.style.setProperty('--confetti-color', balloonColors[index % balloonColors.length]);
-                strip.style.left = `${Math.random() * 100}%`;
-                decorations.appendChild(strip);
-
-                gsap.to(strip, {
-                    y: window.innerHeight + 80,
-                    x: Math.random() * 150 - 75,
-                    rotation: Math.random() * 900 - 450,
-                    duration: 3.5 + Math.random() * 3,
-                    delay: Math.random() * 1.8,
-                    ease: 'none',
-                    onComplete: () => strip.remove(),
-                });
+            const submitButton = event.submitter;
+            if (submitButton instanceof HTMLButtonElement) {
+                submitButton.disabled = true;
+                submitButton.setAttribute('aria-disabled', 'true');
             }
-        }
-
-        gsap.to(message, {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            rotation: 0,
-            duration: reducedMotion ? 0 : 0.75,
-            ease: 'elastic.out(1, 0.72)',
-            delay: reducedMotion ? 0 : 0.15,
         });
-
-        const title = message.querySelector('h2');
-        if (!reducedMotion && title) {
-            gsap.from(title, {
-                y: 26,
-                scale: 0.88,
-                filter: 'blur(12px)',
-                duration: 0.8,
-                delay: 0.3,
-                ease: 'power3.out',
-            });
-        }
-
-        let audioContext;
-        const playCelebrationSound = async () => {
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-
-            if (!AudioContextClass) return;
-
-            audioContext ??= new AudioContextClass();
-            await audioContext.resume();
-
-            [523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => {
-                const oscillator = audioContext.createOscillator();
-                const volume = audioContext.createGain();
-                const startAt = audioContext.currentTime + index * 0.13;
-
-                oscillator.type = 'sine';
-                oscillator.frequency.value = frequency;
-                volume.gain.setValueAtTime(0.001, startAt);
-                volume.gain.exponentialRampToValueAtTime(0.12, startAt + 0.025);
-                volume.gain.exponentialRampToValueAtTime(0.001, startAt + 0.48);
-                oscillator.connect(volume);
-                volume.connect(audioContext.destination);
-                oscillator.start(startAt);
-                oscillator.stop(startAt + 0.5);
-            });
-        };
-
-        const playSound = () => {
-            playCelebrationSound()
-                .then(() => {
-                    soundButton.textContent = '♫ Replay celebration sound';
-                })
-                .catch(() => {
-                    soundButton.textContent = '♫ Play celebration sound';
-                });
-        };
-
-        soundButton.addEventListener('click', playSound);
-        playSound();
-
-        window.setTimeout(() => {
-            gsap.to(celebration, {
-                autoAlpha: 0,
-                duration: reducedMotion ? 0 : 0.6,
-                delay: reducedMotion ? 7 : 8,
-                onComplete: () => celebration.remove(),
-            });
-        }, 0);
-    }
+    });
 
     const viewer = document.getElementById('mediaViewer');
     const viewerBody = document.getElementById('mediaViewerBody');

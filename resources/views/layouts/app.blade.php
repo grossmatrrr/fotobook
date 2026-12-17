@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
-        <link rel="icon" type="image/x-icon" href="{{ asset('facebook.svg') }}?v=2">
+        <link rel="icon" type="image/svg+xml" href="{{ asset('facebook.svg') }}?v=3" sizes="any">
 
 
         <title>{{ Request::is('/') ? ' otobook — log in or sign up' : ' otobook' }}</title>
@@ -30,6 +30,14 @@
         <main class="site-main">
             @yield('content')
         </main>
+
+        <div class="page-transition" data-page-transition-overlay role="status" aria-live="polite" aria-hidden="true" hidden>
+            <div class="page-transition-card">
+                <span class="page-transition-spinner" aria-hidden="true"></span>
+                <p class="page-transition-title" data-page-transition-message>Just a moment…</p>
+                <p class="page-transition-caption" data-page-transition-caption>Getting your gallery ready</p>
+            </div>
+        </div>
 
 
         @include('layouts.footer')

@@ -24,7 +24,7 @@ Fotobook is a Facebook-inspired personal media gallery built with Laravel. It br
 
 | | Feature | What it does |
 |:---:|---|---|
-| 🔐 | **Account creation and login** | Validates sign-up details, hashes passwords, and welcomes new members with a celebratory animation. |
+| 🔐 | **Account creation and login** | Validates sign-up details, hashes passwords, and shows a loading transition while signing up or logging in. |
 | 🧑‍🎨 | **Personal profiles** | Add or replace a profile picture and cover photo to make the gallery feel like your own. |
 | 🖼️ | **Photo and video collection** | Upload media with a title and description; see post, picture, and video totals on your dashboard. |
 | 🎬 | **Immersive media viewer** | Open photos and videos in a larger view with their details; zoom images and play or stop videos. |
@@ -41,7 +41,7 @@ Photos and videos can become scattered across devices and apps. Fotobook explore
 |---|---|
 | **Application** | PHP 8.3+, Laravel 13, Blade |
 | **Interface** | Bootstrap, Tailwind CSS, Vite |
-| **Motion and interaction** | JavaScript, GSAP |
+| **Motion and interaction** | JavaScript, accessible loading transitions, native media dialogs |
 | **Data and uploads** | Eloquent, Laravel migrations, SQLite by default, Laravel public filesystem |
 
 <h2>🚀 Get Fotobook running locally</h2>
@@ -95,7 +95,7 @@ Open [localhost:8000](http://localhost:8000), create an account, and log in to s
 | `app/Models/` | Profile, profile-photo, and gallery-media relationships |
 | `database/migrations/` | Database structure for profiles, profile photos, and gallery items |
 | `resources/views/` | Blade pages and reusable profile, gallery, and upload components |
-| `resources/css/` and `resources/js/` | Styling, theme and dialog interactions, gallery viewer, and sign-up animation |
+| `resources/css/` and `resources/js/` | Styling, theme and dialog interactions, gallery viewer, and account transition states |
 
 <h2>🧭 Current project scope</h2>
 
